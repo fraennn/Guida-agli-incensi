@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GiHub – Il mondo degli incensi</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0f1;--card:#fff;--ink:#241f30;--plum:#4b3468;--on:#fff;--ember:#b8661a;--line:#cbc8d3;--h:72px}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1b1824;--card:#262233;--ink:#eeebf4;--plum:#bda6e0;--on:#1b1824;--ember:#f0a355;--line:#454055}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Karla,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column;padding-top:var(--h)}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.2}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:0 0 24px}
+h2{font-size:1.7rem;margin:0 0 8px}
+a{color:var(--plum)}
+header{position:fixed;inset:0 0 auto;height:var(--h);z-index:5;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 24px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font:1.6rem Marcellus,Georgia,serif;color:var(--ink);text-decoration:none}
+nav{display:flex;justify-content:space-evenly}
+nav a{color:var(--ink);text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}
+nav a[aria-current]{border-color:var(--ember)}
+main{flex:1;width:min(1000px,100% - 40px);margin:0 auto;padding:40px 0 64px}
+section{margin-bottom:44px}
+p{max-width:68ch}
+.btn{display:inline-block;font:700 1rem Karla,sans-serif;background:var(--plum);color:var(--on);border:2px solid var(--plum);border-radius:6px;padding:12px 24px;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--ember);outline-offset:2px}
+details{border:1px solid var(--line);border-radius:6px;background:var(--card);margin-bottom:8px}
+details details{border-width:1px 0 0;border-radius:0;margin:0}
+summary{cursor:pointer;padding:12px 16px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;border:1px solid var(--line);border-radius:30px;padding:5px 14px}
+.chips input:checked+span{background:var(--plum);border-color:var(--plum);color:var(--on)}
+.chips input:focus-visible+span{outline:3px solid var(--ember)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:20px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.item:hover{border-color:var(--plum)}
+.item h3{margin:12px 14px}
+svg.pic{display:block;width:100%;aspect-ratio:4/5;height:auto}
+.detail{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:32px;align-items:start}
+.sun{display:flex;flex-wrap:wrap;gap:16px 40px;margin:12px 0}
+.sun b{display:block;font:1.8rem Marcellus,serif;color:var(--ember)}
+.qrow{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:12px;min-height:110px;text-align:center}
+.arrow{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.arrow:disabled{opacity:.35;cursor:default}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.opt{height:84px;font:1rem Karla,sans-serif;background:var(--card);color:var(--ink);border:1px solid var(--plum);border-radius:6px;cursor:pointer}
+@media(hover:hover){.opt:hover{border-width:2px}}
+footer{display:flex;justify-content:center;padding:14px;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:620px){:root{--h:108px}header{grid-template-columns:1fr;justify-items:center;padding:8px}nav{width:100%}.detail,.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home"></a>
+  <nav aria-label="Menu principale">
+    <a href="#home">Home</a><a href="#catalogo">Catalogo</a><a href="#scopri">Scopri</a>
+  </nav>
+</header>
+
+<main>
+  <div id="home">
+    <h1>Home</h1>
+    <div id="sections"></div>
+    <a class="btn" href="#catalogo">Vai al catalogo</a>
+  </div>
+
+  <div id="catalogo" hidden>
+    <h1>Catalogo</h1>
+    <details>
+      <summary>Filtra gli incensi</summary>
+      <div id="filters"></div>
+    </details>
+    <p><span id="count" role="status"></span> <button class="btn" id="reset">Azzera filtri</button></p>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div id="incenso" hidden>
+    <section>
+      <h1 id="name"></h1>
+      <div class="detail">
+        <div id="pic"></div>
+        <div>
+          <p class="lorem"></p><p class="lorem"></p>
+          <a href="https://it.wikipedia.org/wiki/Incenso" target="_blank" rel="noopener">Approfondisci sugli incensi</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Alba e tramonto a Roma</h2>
+      <div class="sun" id="sun" aria-live="polite"></div>
+      <small>Dati: <a href="https://sunrise-sunset.org/api" target="_blank" rel="noopener">Sunrise-Sunset.org</a></small>
+    </section>
+    <a class="btn" href="#catalogo">Torna al catalogo</a>
+  </div>
+
+  <div id="scopri" hidden>
+    <h1>Scopri</h1>
+    <p class="lorem"></p>
+    <button class="btn" id="start">Inizia il quiz</button>
+    <div id="quiz" hidden>
+      <p id="step"></p>
+      <div class="qrow">
+        <button class="arrow" id="prev" aria-label="Domanda precedente">←</button>
+        <h2 id="question" aria-live="polite"></h2>
+        <button class="arrow" id="next" aria-label="Domanda successiva">→</button>
+      </div>
+      <div class="opts"><button class="opt"></button><button class="opt"></button><button class="opt"></button><button class="opt"></button></div>
+      <button class="btn" id="end" hidden>Termina quiz</button>
+    </div>
+    <div id="result" hidden>
+      <h2>Il tuo incenso</h2>
+      <h3 id="rname"></h3>
+      <a class="btn" id="rlink">Apri la scheda</a>
+      <button class="btn" id="again">Rifai il quiz</button>
+    </div>
+  </div>
+</main>
+
+<footer><a class="logo" href="#home"></a></footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const lorem = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
+
+document.querySelectorAll(".logo").forEach(l => l.innerHTML =
+  '<svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M17 14C8 10 24 7 15 1" stroke="currentColor" stroke-width="2"/><path d="M7 34L18 18" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="18" r="3.5" fill="#e8892f"/></svg>GiHub');
+
+$("#sections").innerHTML = ["Guida agli incensi","Introduzione","Breve storia","Benefici e usi"]
+  .map(t => `<section><h2>${t}</h2><p>${lorem}</p></section>`).join("");
+document.querySelectorAll(".lorem").forEach(p => p.textContent = lorem);
+
+const macros = {
+  "Scopo e Beneficio": ["Meditazione e Yoga","Rilassamento e Sonno","Purificazione ambiente","Buonumore","Profumazione"],
+  "Sensazione olfattiva": ["Legnoso","Floreale","Speziato e Caldo","Resinoso e Balsamico","Fresco ed Erbaceo"],
+  "Intensità": ["Delicato","Medio","Intenso"],
+  "Momento della giornata": ["Mattino","Giorno","Sera o Notte"],
+  "Tipologia": ["Bastoncino","Cono","Resina","Legni ed Erbe"]
+};
+
+// Aggiungi qui nuovi incensi: nome, indirizzo, colore, etichette
+const incensi = [
+  ["Sandalo","sandalo","#8a5a3b",["Meditazione e Yoga","Rilassamento e Sonno","Legnoso","Medio","Sera o Notte","Bastoncino"]],
+  ["Lavanda","lavanda","#6f5a99",["Rilassamento e Sonno","Floreale","Delicato","Sera o Notte","Cono"]],
+  ["Salvia bianca","salvia-bianca","#5f7d6c",["Purificazione ambiente","Fresco ed Erbaceo","Intenso","Mattino","Legni ed Erbe"]],
+  ["Franchincenso","franchincenso","#9a7425",["Meditazione e Yoga","Purificazione ambiente","Resinoso e Balsamico","Intenso","Sera o Notte","Resina"]],
+  ["Cannella","cannella","#a0452c",["Buonumore","Profumazione","Speziato e Caldo","Medio","Giorno","Cono"]],
+  ["Citronella","citronella","#6c7d1f",["Buonumore","Purificazione ambiente","Fresco ed Erbaceo","Delicato","Mattino","Giorno","Bastoncino"]],
+  ["Rosa","rosa","#a8486b",["Profumazione","Buonumore","Floreale","Delicato","Giorno","Bastoncino"]],
+  ["Palo Santo","palo-santo","#4f4a78",["Purificazione ambiente","Meditazione e Yoga","Legnoso","Resinoso e Balsamico","Medio","Mattino","Legni ed Erbe"]]
+].map(([nome,slug,colore,tag]) => ({nome,slug,colore,tag}));
+
+// Immagini segnaposto: sostituiscile con <img src="foto.jpg" alt="..."> quando hai le foto
+function pic(i){
+  const shape = i.tag.includes("Cono") ? '<path d="M100 130L135 215H65Z"/>'
+    : i.tag.includes("Resina") ? '<path d="M60 215l15-40 30 12 20-28 18 56z"/>'
+    : i.tag.includes("Legni ed Erbe") ? '<path d="M55 195l85-30 8 20-85 30z"/>'
+    : '<path d="M75 225l25-100 5 1-24 101z"/>';
+  return `<svg class="pic" viewBox="0 0 200 250" role="img" aria-label="Illustrazione: ${i.nome}"><rect width="200" height="250" fill="${i.colore}"/><g fill="#f6efe4">${shape}</g><path d="M100 120C60 95 145 70 95 20" fill="none" stroke="#f6efe4" stroke-width="3" opacity=".6"/></svg>`;
+}
+
+// Catalogo: OR dentro lo stesso macrofiltro, AND tra macrofiltri diversi
+$("#filters").innerHTML = Object.entries(macros).map(([m,list]) =>
+  `<details><summary>${m}</summary><div class="chips">${list.map(v => `<label><input type="checkbox" value="${v}" data-m="${m}"><span>${v}</span></label>`).join("")}</div></details>`).join("");
+
+function render(){
+  const checked = [...document.querySelectorAll("#filters input:checked")];
+  const shown = incensi.filter(i => Object.keys(macros).every(m => {
+    const sel = checked.filter(c => c.dataset.m === m);
+    return !sel.length || sel.some(c => i.tag.includes(c.value));
+  }));
+  $("#grid").innerHTML = shown.map(i => `<a class="item" href="#incenso-${i.slug}">${pic(i)}<h3>${i.nome}</h3></a>`).join("");
+  $("#count").textContent = shown.length ? `Incensi trovati: ${shown.length}` : "Nessun incenso trovato: togli qualche filtro.";
+  $("#reset").hidden = !checked.length;
+}
+$("#filters").onchange = render;
+$("#reset").onclick = () => { document.querySelectorAll("#filters input").forEach(c => c.checked = false); render(); };
+
+// API Sunrise-Sunset per Roma
+async function loadSun(){
+  const box = $("#sun");
+  box.textContent = "Caricamento…";
+  try{
+    const r = await fetch("https://api.sunrise-sunset.org/json?lat=41.9028&lng=12.4964&formatted=0&tzid=Europe/Rome");
+    const d = await r.json();
+    if(d.status !== "OK") throw new Error(d.status);
+    const x = d.results;
+    const ora = t => new Date(t).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
+    const durata = `${Math.floor(x.day_length/3600)} h ${Math.floor(x.day_length%3600/60)} min`;
+    box.innerHTML = [["Alba",ora(x.sunrise)],["Mezzogiorno solare",ora(x.solar_noon)],["Tramonto",ora(x.sunset)],["Ore di luce",durata]]
+      .map(([k,v]) => `<div>${k}<b>${v}</b></div>`).join("");
+  }catch(e){
+    box.textContent = "Dati non disponibili. Controlla la connessione e ricarica la pagina.";
+  }
+}
+
+// Quiz: ogni risposta è [testo, indici degli incensi che ricevono un punto]
+const quiz = [
+  ["Che cosa cerchi in un incenso?",[["Concentrazione",[0,3]],["Riposo",[1,0]],["Aria pulita",[2,7]],["Allegria",[4,6]]]],
+  ["Quale profumo ti attira di più?",[["Legni",[0,7]],["Fiori",[1,6]],["Spezie e resine",[4,3]],["Erbe fresche",[5,2]]]],
+  ["Quanto deve essere intenso?",[["Appena percepibile",[1,6]],["Delicato ma presente",[5,0]],["Equilibrato",[4,7]],["Deciso",[2,3]]]],
+  ["Quando lo accenderesti?",[["Al mattino",[2,7]],["Durante il giorno",[5,6]],["La sera",[0,1]],["A tarda notte",[3,1]]]],
+  ["Scegli un luogo",[["Un bosco",[0,7]],["Un giardino fiorito",[6,1]],["Un mercato di spezie",[4]],["Una collina ventosa",[2,5]]]],
+  ["Come preferisci usarlo?",[["Bastoncino",[0,5,6]],["Cono",[1,4]],["Resina",[3]],["Legni ed erbe",[2,7]]]],
+  ["Scegli una parola",[["Silenzio",[3,0]],["Calore",[4]],["Leggerezza",[5,6]],["Rinnovamento",[2,7]]]]
+];
+let q = 0, answers = [];
+const opts = [...document.querySelectorAll(".opt")];
+
+function showQ(){
+  $("#step").textContent = `Domanda ${q+1} di ${quiz.length}`;
+  $("#question").textContent = quiz[q][0];
+  opts.forEach((b,n) => b.textContent = quiz[q][1][n][0]);
+  $("#prev").disabled = q === 0;
+  $("#next").disabled = q === quiz.length-1;
+  $("#end").hidden = quiz.some((_,n) => answers[n] === undefined);
+}
+opts.forEach((b,n) => b.onclick = e => {
+  answers[q] = n;
+  if(q < quiz.length-1) q++;
+  else { const vuota = quiz.findIndex((_,k) => answers[k] === undefined); if(vuota >= 0) q = vuota; }
+  if(e.detail) b.blur(); // con il mouse o il tocco il tasto non resta evidenziato
+  showQ();
+});
+$("#prev").onclick = () => { q--; showQ(); };
+$("#next").onclick = () => { q++; showQ(); };
+function restart(){ q = 0; answers = []; $("#result").hidden = true; $("#start").hidden = true; $("#quiz").hidden = false; showQ(); }
+$("#start").onclick = $("#again").onclick = restart;
+$("#end").onclick = () => {
+  const score = incensi.map(() => 0);
+  answers.forEach((a,k) => quiz[k][1][a][1].forEach(i => score[i]++));
+  const win = incensi[score.indexOf(Math.max(...score))];
+  $("#rname").textContent = win.nome;
+  $("#rlink").href = "#incenso-" + win.slug;
+  $("#quiz").hidden = true;
+  $("#result").hidden = false;
+};
+
+// Navigazione tra le pagine
+function route(){
+  const hash = location.hash.slice(1) || "home";
+  const inc = incensi.find(i => "incenso-" + i.slug === hash);
+  const page = inc ? "incenso" : ["home","catalogo","scopri"].includes(hash) ? hash : "home";
+  ["home","catalogo","incenso","scopri"].forEach(id => document.getElementById(id).hidden = id !== page);
+  document.querySelectorAll("nav a").forEach(a => a.hash === "#" + page ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  if(inc){ $("#name").textContent = inc.nome; $("#pic").innerHTML = pic(inc); loadSun(); }
+  document.title = `${inc ? inc.nome : page[0].toUpperCase() + page.slice(1)} – GiHub`;
+  scrollTo(0,0);
+}
+addEventListener("hashchange", route);
+render();
+route();
+</script>
+</body>
+</html>
